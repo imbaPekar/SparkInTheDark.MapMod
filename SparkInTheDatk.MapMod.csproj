@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>netstandard2.1</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>disable</Nullable>
+		<RootNamespace>SparkInTheDark.MapMod</RootNamespace>
+		<LangVersion>default</LangVersion>
+		<IsPackable>false</IsPackable>
+		<AssemblyVersion>1.0.0.0</AssemblyVersion>
+		<FileVersion>1.0.0.0</FileVersion>
+		<NeutralLanguage>en-US</NeutralLanguage>
+		<AssemblyName>SparkInTheDark.MapMod</AssemblyName>
+		<LangVersion>latest</LangVersion>
+		<ImplicitUsings>enable</ImplicitUsings>        
+		<EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+	</PropertyGroup>
+
+    <PropertyGroup>
+        <GamePath>E:\Games\steamapps\common\Spark in the Dark\</GamePath>
+    </PropertyGroup>
+
+	<ItemGroup>
+		<Reference Include="$(GamePath)\Spark in the Dark_Data\Managed\Assembly-CSharp.dll" />
+
+        <Reference Include="$(GamePath)\Spark in the Dark_Data\Managed\Unity*.dll" />
+        <Reference Include="$(GamePath)\Spark in the Dark_Data\Managed\UnityEngine*.dll" />
+        
+        <Reference Include="$(GamePath)\MelonLoader\net35\MelonLoader.dll" />
+        <Reference Include="$(GamePath)\MelonLoader\net35\0Harmony.dll" />
+	</ItemGroup>
+	
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Exec Command="COPY &quot;$(TargetPath)&quot; &quot;$(GamePath)/Mods&quot;" />
+	</Target>
+</Project>
